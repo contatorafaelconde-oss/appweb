@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painéis Cliente e Empresa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Central de Atendimento</h1>
+      <p>Cliente envia informações e empresa recebe atualizações em tempo real.</p>
+    </header>
+
+    <main>
+      <section class="selector">
+        <label for="viewMode">Selecione o painel:</label>
+        <select id="viewMode">
+          <option value="cliente">Painel do Cliente</option>
+          <option value="empresa">Painel da Empresa</option>
+        </select>
+      </section>
+
+      <section id="clientePanel" class="panel active">
+        <h2>Painel do Cliente</h2>
+        <form id="clientForm" class="card-grid">
+          <article class="card">
+            <h3>1) Produto (foto, código de barras e preço)</h3>
+            <label>
+              Nome do cliente
+              <input type="text" id="clientName" required placeholder="Ex.: Mercado Silva" />
+            </label>
+            <label>
+              Foto do produto
+              <input type="file" id="productPhoto" accept="image/*" />
+            </label>
+            <label>
+              Código de barras
+              <input type="text" id="barcode" required placeholder="Ex.: 7891234567890" />
+            </label>
+            <label>
+              Preço
+              <input type="number" id="price" min="0" step="0.01" required placeholder="Ex.: 12.99" />
+            </label>
+          </article>
+
+          <article class="card">
+            <h3>2) Chave de acesso da nota fiscal</h3>
+            <label>
+              Chave da nota fiscal
+              <input type="text" id="invoiceKey" required minlength="44" maxlength="44" placeholder="44 dígitos" />
+            </label>
+          </article>
+
+          <article class="card">
+            <h3>3) Solicitação por escrito</h3>
+            <label>
+              Detalhes da solicitação
+              <textarea id="requestText" rows="8" required placeholder="Descreva o que você precisa..."></textarea>
+            </label>
+          </article>
+        </form>
+        <button id="submitClientData" class="primary">Enviar para Empresa</button>
+        <p id="clientStatus" class="status"></p>
+      </section>
+
+      <section id="empresaPanel" class="panel">
+        <h2>Painel da Empresa</h2>
+        <p>Aqui aparecem todos os clientes e suas demandas.</p>
+        <div id="updatesArea" class="updates"></div>
+      </section>
+    </main>
+
+    <div id="popup" class="popup hidden" role="alert" aria-live="assertive"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
