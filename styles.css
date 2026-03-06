@@ -1,0 +1,152 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f6fb;
+  color: #1a1f36;
+}
+
+header {
+  background: #1f3c88;
+  color: #fff;
+  padding: 1.2rem 1.5rem;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin: 0.4rem 0 0;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 1100px;
+  margin: 1rem auto 2rem;
+  padding: 0 1rem;
+}
+
+.selector {
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.9rem;
+  box-shadow: 0 5px 16px rgb(22 30 84 / 8%);
+  margin-bottom: 1rem;
+}
+
+.selector select {
+  margin-left: 0.5rem;
+  padding: 0.45rem;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 6px 20px rgb(30 43 95 / 9%);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #1f3c88;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  border: 1px solid #c2cee9;
+  border-radius: 8px;
+  padding: 0.55rem 0.6rem;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.primary {
+  border: none;
+  border-radius: 8px;
+  background: #2a6df5;
+  color: #fff;
+  font-size: 1rem;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #1d58cd;
+}
+
+.status {
+  min-height: 1.5rem;
+  font-weight: 600;
+}
+
+.updates {
+  display: grid;
+  gap: 1rem;
+}
+
+.update-card {
+  background: #fff;
+  border-left: 5px solid #2a6df5;
+  border-radius: 10px;
+  padding: 0.9rem;
+  box-shadow: 0 6px 20px rgb(30 43 95 / 9%);
+}
+
+.update-card img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.popup {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  background: #0c9444;
+  color: #fff;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgb(14 30 60 / 35%);
+  font-weight: 700;
+}
+
+.hidden {
+  display: none;
+}
